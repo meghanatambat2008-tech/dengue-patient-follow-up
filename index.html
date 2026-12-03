@@ -1,29 +1,560 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Dengue Patient Follow-Up System</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dengue Care Management System</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f7fb;color:#243447}
+
+header{
+ height:65px;background:#087e8b;color:white;
+ display:flex;align-items:center;justify-content:flex-start;
+ gap:15px;padding:0 18px;position:sticky;top:0;z-index:5;
+ box-shadow:0 2px 8px #0002
+}
+.brand{font-size:18px;font-weight:bold}
+.menu-btn{font-size:27px;background:none;border:0;color:white;cursor:pointer}
+
+main{padding:20px;max-width:1100px;margin:auto}
+.page{display:none}
+.page.active{display:block}
+h1{color:#087e8b;font-size:25px}
+h2{font-size:19px;color:#087e8b}
+p{line-height:1.6}
+
+button{
+ border:0;border-radius:7px;padding:11px 15px;
+ background:#087e8b;color:white;cursor:pointer;margin:4px
+}
+button:hover{opacity:.88}
+.secondary{background:#526777}
+
+input,select,textarea{
+ width:100%;padding:11px;margin:7px 0 13px;
+ border:1px solid #ccd6df;border-radius:6px;font-size:14px
+}
+label{font-weight:bold;font-size:14px}
+
+.card{
+ background:white;padding:18px;border-radius:12px;
+ box-shadow:0 2px 10px #0000000c;margin:12px 0
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.metric{
+ background:white;padding:18px;border-radius:10px;
+ border-left:5px solid #087e8b;box-shadow:0 2px 8px #0001
+}
+.metric strong{display:block;font-size:27px;margin-top:8px;color:#087e8b}
+
+table{width:100%;border-collapse:collapse;background:white;font-size:13px}
+th,td{padding:10px;border-bottom:1px solid #e5e9ed;text-align:left}
+th{background:#e8f4f5;color:#17636a}
+.table-wrap{overflow-x:auto}
+
+.overlay{
+ display:none;position:fixed;inset:0;
+ background:#0007;z-index:8
+}
+.overlay.show{display:block}
+
+/* LEFT SIDE MENU */
+.drawer{
+ position:fixed;top:0;left:-300px;right:auto;
+ width:280px;height:100%;background:white;
+ z-index:9;transition:.25s;
+ box-shadow:3px 0 12px #0002;
+ overflow-y:auto;padding:20px
+}
+.drawer.open{left:0}
+
+.drawer h2{margin-top:8px}
+.drawer button{
+ display:block;width:100%;text-align:left;
+ background:white;color:#263b4a;padding:13px;margin:3px 0
+}
+.drawer button:hover{background:#e8f4f5}
+.close-btn{
+ float:right;background:#087e8b;color:white;width:auto
+}
+
+.hero{
+ text-align:center;padding:55px 15px;background:white;
+ border-radius:14px;margin-top:20px
+}
+.hero h1{font-size:30px}
+.muted{color:#657786;font-size:13px}
+footer{text-align:center;color:#718096;font-size:12px;padding:25px}
+
+@media(max-width:600px){
+ main{padding:13px}
+ .brand{font-size:15px}
+ .hero{padding:35px 12px}
+ table{min-width:650px}
+}
+@media print{
+ header,.drawer,.overlay,button,.no-print,footer{display:none!important}
+ body{background:white}
+ main{padding:0}
+ .page{display:none!important}
+ .page.active{display:block!important}
+}
+</style>
 </head>
 
 <body>
 
-    <h1>Dengue Patient Follow-Up System</h1>
+<header>
+ <button class="menu-btn" onclick="openMenu()" aria-label="Open menu">☰</button>
+ <div class="brand">🏥 Dengue Care Management System</div>
+</header>
 
-    <h2>Government Hospital Dashboard</h2>
+<div class="overlay" id="overlay" onclick="closeMenu()"></div>
 
-    <p>Welcome to our patient follow-up management system.</p>
+<nav class="drawer" id="drawer">
+ <button class="close-btn" onclick="closeMenu()">✕ Close</button>
+ <h2>☰ Navigation</h2>
+ <button onclick="showPage('home')">🏠 Home</button>
+ <button onclick="showPage('dashboard')">📊 Dashboard</button>
+ <button onclick="showPage('registration')">➕ Patient Registration</button>
+ <button onclick="showPage('records')">📋 Patient Records</button>
+ <button onclick="showPage('followups')">📅 Follow-Up Schedule</button>
+ <button onclick="showPage('priority')">🔔 Priority Queue</button>
+ <button onclick="showPage('activity')">📝 Staff Activity</button>
+ <button onclick="showPage('location')">📍 Location Sharing</button>
+ <button onclick="showPage('reports')">📑 Reports</button>
+</nav>
 
-    <hr>
+<main>
 
-    <h3>Project Features</h3>
+<section class="page active" id="home">
+ <div class="hero">
+  <div style="font-size:55px">🏥</div>
+  <h1>Dengue Care Management System</h1>
+  <p>A digital platform prototype to organize dengue patient follow-ups,
+  maintain records and support communication between hospital staff and patients.</p>
+  <button onclick="showPage('dashboard')">Get Started →</button>
+ </div>
+ <div class="card">
+  <h2>About the Project</h2>
+  <p>This system demonstrates how a hospital could organize patient
+  registration, follow-up reminders, acknowledgement records and
+  voluntary location sharing in one dashboard.</p>
+  <p class="muted">Student demonstration prototype. Use fictional data only.</p>
+ </div>
+</section>
 
-    <p>1. Patient Registration</p>
+<section class="page" id="dashboard">
+ <h1>Dashboard</h1>
+ <p class="muted">Overview of the demonstration records.</p>
+ <div class="grid">
+  <div class="metric">Total Patients<strong id="total">0</strong></div>
+  <div class="metric">Positive Records<strong id="positive">0</strong></div>
+  <div class="metric">Pending Follow-ups<strong id="pending">0</strong></div>
+  <div class="metric">Completed Follow-ups<strong id="completed">0</strong></div>
+  <div class="metric">Acknowledged<strong id="acknowledged">0</strong></div>
+  <div class="metric">GPS Shared<strong id="gpscount">0</strong></div>
+ </div>
+ <div class="card">
+  <h2>System Overview</h2>
+  <p id="overview">Register a demonstration patient to begin.</p>
+ </div>
+</section>
 
-    <p>2. Dengue Test Results</p>
+<section class="page" id="registration">
+ <h1>Patient Registration</h1>
+ <div class="card">
+  <form id="patientForm">
+   <label>Patient ID</label>
+   <input id="pid" required placeholder="Example: DEMO001">
+   <label>Patient Name (fictional only)</label>
+   <input id="pname" required placeholder="Example: Demo Patient">
+   <label>Age</label>
+   <input id="age" type="number" min="1" max="120" required>
+   <label>Gender</label>
+   <select id="gender" required>
+    <option value="">Select gender</option>
+    <option>Male</option><option>Female</option><option>Other</option>
+   </select>
+   <label>Test Result</label>
+   <select id="result" required>
+    <option value="">Select result</option>
+    <option>Positive</option><option>Negative</option><option>Pending</option>
+   </select>
+   <label>Department</label>
+   <select id="department">
+    <option>General Medicine</option>
+    <option>Emergency</option>
+    <option>Outpatient Department</option>
+   </select>
+   <label>Next Follow-Up Date</label>
+   <input id="nextdate" type="date">
+   <label>Notes (non-sensitive demo notes)</label>
+   <textarea id="notes" placeholder="Enter demonstration notes"></textarea>
+   <button type="submit">Save Patient</button>
+  </form>
+  <p id="regMessage"></p>
+ </div>
+</section>
 
-    <p>3. Patient Follow-Up</p>
+<section class="page" id="records">
+ <h1>Patient Records</h1>
+ <div class="card">
+  <input id="search" placeholder="Search by patient ID or name" oninput="renderRecords()">
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>ID</th><th>Name</th><th>Age</th><th>Result</th>
+    <th>Follow-up</th><th>Acknowledgement</th><th>Action</th></tr></thead>
+    <tbody id="recordRows"></tbody>
+   </table>
+  </div>
+ </div>
+</section>
 
-    <p>4. GPS Location Sharing</p>
+<section class="page" id="followups">
+ <h1>Follow-Up Schedule</h1>
+ <div class="card">
+  <p>Review the follow-up dates entered during registration.</p>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>Patient ID</th><th>Name</th><th>Follow-Up Date</th><th>Status</th></tr></thead>
+    <tbody id="followRows"></tbody>
+   </table>
+  </div>
+ </div>
+</section>
 
+<section class="page" id="priority">
+ <h1>Priority Queue</h1>
+ <div class="card">
+  <p>This is an administrative reminder list based on follow-up dates.
+  It is not a medical diagnosis or clinical triage system.</p>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>Patient ID</th><th>Name</th><th>Follow-Up Date</th><th>Reminder</th></tr></thead>
+    <tbody id="priorityRows"></tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section class="page" id="activity">
+ <h1>Staff Activity Log</h1>
+ <div class="card">
+  <p>Demonstration actions recorded in this browser.</p>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>Date & Time</th><th>Activity</th></tr></thead>
+    <tbody id="activityRows"></tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section class="page" id="location">
+ <h1>Voluntary Location Sharing</h1>
+ <div class="card">
+  <p>For demonstration only. Location sharing must be voluntary.
+  The browser will ask for permission before accessing location.</p>
+  <label>Enter Demo Patient ID</label>
+  <input id="locationID" placeholder="Example: DEMO001">
+  <label>
+   <input type="checkbox" id="consent" style="width:auto">
+   I consent to share my location for this demonstration.
+  </label>
+  <button onclick="shareLocation()">Share My Location</button>
+  <p id="locationMessage"></p>
+ </div>
+</section>
+
+<section class="page" id="reports">
+ <h1>Hospital Reports</h1>
+ <div class="card">
+  <h2>Patient Summary Report</h2>
+  <div class="grid">
+   <div class="metric">Total<strong id="rTotal">0</strong></div>
+   <div class="metric">Positive<strong id="rPositive">0</strong></div>
+   <div class="metric">Negative<strong id="rNegative">0</strong></div>
+   <div class="metric">Pending<strong id="rPending">0</strong></div>
+  </div>
+  <h2>Follow-Up Summary</h2>
+  <p id="reportFollow"></p>
+  <button onclick="exportCSV()">Download Patient CSV</button>
+  <button onclick="exportActivity()">Download Activity CSV</button>
+  <button onclick="window.print()" class="secondary">Print / Save as PDF</button>
+ </div>
+</section>
+
+</main>
+
+<footer>Dengue Care Management System | Educational Prototype</footer>
+
+<script>
+const PATIENT_KEY="denguePatients";
+const ACTIVITY_KEY="dengueHospitalActivities";
+
+let patients=JSON.parse(localStorage.getItem(PATIENT_KEY)||"[]");
+let activities=JSON.parse(localStorage.getItem(ACTIVITY_KEY)||"[]");
+
+function saveData(){
+ localStorage.setItem(PATIENT_KEY,JSON.stringify(patients));
+ localStorage.setItem(ACTIVITY_KEY,JSON.stringify(activities));
+}
+
+function logActivity(message){
+ activities.unshift({time:new Date().toLocaleString(),message:message});
+ saveData();
+}
+
+function openMenu(){
+ document.getElementById("drawer").classList.add("open");
+ document.getElementById("overlay").classList.add("show");
+}
+
+function closeMenu(){
+ document.getElementById("drawer").classList.remove("open");
+ document.getElementById("overlay").classList.remove("show");
+}
+
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ closeMenu();
+ refreshAll();
+ window.scrollTo(0,0);
+}
+
+document.getElementById("patientForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ const id=document.getElementById("pid").value.trim();
+
+ if(patients.some(p=>p.id.toLowerCase()===id.toLowerCase())){
+  document.getElementById("regMessage").textContent="This Patient ID already exists.";
+  return;
+ }
+
+ const patient={
+  id:id,
+  name:document.getElementById("pname").value.trim(),
+  age:document.getElementById("age").value,
+  gender:document.getElementById("gender").value,
+  result:document.getElementById("result").value,
+  department:document.getElementById("department").value,
+  nextdate:document.getElementById("nextdate").value,
+  notes:document.getElementById("notes").value,
+  status:"Pending",
+  acknowledged:false,
+  gpsShared:false,
+  locationLink:""
+ };
+
+ patients.push(patient);
+ saveData();
+ logActivity("Registered patient "+id);
+ this.reset();
+ document.getElementById("regMessage").textContent="Patient registered successfully!";
+ refreshAll();
+});
+
+function renderRecords(){
+ const search=(document.getElementById("search")?.value||"").toLowerCase();
+ const list=patients.filter(p=>
+  p.id.toLowerCase().includes(search)||p.name.toLowerCase().includes(search)
+ );
+ const body=document.getElementById("recordRows");
+ body.innerHTML="";
+
+ list.forEach(p=>{
+  const tr=document.createElement("tr");
+  [p.id,p.name,p.age,p.result,p.status,p.acknowledged?"Yes":"No"].forEach(v=>{
+   const td=document.createElement("td");
+   td.textContent=v;
+   tr.appendChild(td);
+  });
+
+  const action=document.createElement("td");
+  const select=document.createElement("select");
+  ["Pending","Completed"].forEach(value=>{
+   const option=document.createElement("option");
+   option.value=value;
+   option.textContent=value;
+   if(p.status===value)option.selected=true;
+   select.appendChild(option);
+  });
+  select.onchange=()=>{
+   p.status=select.value;
+   saveData();
+   logActivity("Updated follow-up for "+p.id);
+   refreshAll();
+  };
+
+  const ack=document.createElement("button");
+  ack.textContent=p.acknowledged?"Acknowledged":"Mark Acknowledged";
+  ack.onclick=()=>{
+   p.acknowledged=true;
+   saveData();
+   logActivity("Acknowledgement recorded for "+p.id);
+   refreshAll();
+  };
+
+  action.append(select,ack);
+  tr.appendChild(action);
+  body.appendChild(tr);
+ });
+}
+
+function renderFollowups(){
+ const body=document.getElementById("followRows");
+ body.innerHTML="";
+ patients.forEach(p=>{
+  const tr=document.createElement("tr");
+  [p.id,p.name,p.nextdate||"Not set",p.status].forEach(v=>{
+   const td=document.createElement("td");
+   td.textContent=v;
+   tr.appendChild(td);
+  });
+  body.appendChild(tr);
+ });
+}
+
+function renderPriority(){
+ const body=document.getElementById("priorityRows");
+ body.innerHTML="";
+ const today=new Date().toISOString().slice(0,10);
+ patients.filter(p=>p.status!=="Completed"&&p.nextdate)
+ .sort((a,b)=>a.nextdate.localeCompare(b.nextdate))
+ .forEach(p=>{
+  const tr=document.createElement("tr");
+  const reminder=p.nextdate<=today?"Follow-up due":"Upcoming follow-up";
+  [p.id,p.name,p.nextdate,reminder].forEach(v=>{
+   const td=document.createElement("td");
+   td.textContent=v;
+   tr.appendChild(td);
+  });
+  body.appendChild(tr);
+ });
+}
+
+function renderActivity(){
+ const body=document.getElementById("activityRows");
+ body.innerHTML="";
+ activities.forEach(a=>{
+  const tr=document.createElement("tr");
+  [a.time,a.message].forEach(v=>{
+   const td=document.createElement("td");
+   td.textContent=v;
+   tr.appendChild(td);
+  });
+  body.appendChild(tr);
+ });
+}
+
+function refreshAll(){
+ const total=patients.length;
+ const positive=patients.filter(p=>p.result==="Positive").length;
+ const pending=patients.filter(p=>p.status==="Pending").length;
+ const completed=patients.filter(p=>p.status==="Completed").length;
+ const acknowledged=patients.filter(p=>p.acknowledged).length;
+ const gps=patients.filter(p=>p.gpsShared).length;
+
+ document.getElementById("total").textContent=total;
+ document.getElementById("positive").textContent=positive;
+ document.getElementById("pending").textContent=pending;
+ document.getElementById("completed").textContent=completed;
+ document.getElementById("acknowledged").textContent=acknowledged;
+ document.getElementById("gpscount").textContent=gps;
+ document.getElementById("overview").textContent=
+  total+" demonstration patient record(s) are currently stored.";
+
+ document.getElementById("rTotal").textContent=total;
+ document.getElementById("rPositive").textContent=positive;
+ document.getElementById("rNegative").textContent=
+  patients.filter(p=>p.result==="Negative").length;
+ document.getElementById("rPending").textContent=
+  patients.filter(p=>p.result==="Pending").length;
+ document.getElementById("reportFollow").textContent=
+  pending+" pending and "+completed+" completed follow-up(s).";
+
+ renderRecords();
+ renderFollowups();
+ renderPriority();
+ renderActivity();
+}
+
+function shareLocation(){
+ const id=document.getElementById("locationID").value.trim();
+ const consent=document.getElementById("consent").checked;
+ const message=document.getElementById("locationMessage");
+
+ if(!id){message.textContent="Please enter a demo Patient ID.";return;}
+ if(!consent){message.textContent="Please provide consent first.";return;}
+
+ const p=patients.find(x=>x.id.toLowerCase()===id.toLowerCase());
+ if(!p){message.textContent="Patient ID not found.";return;}
+ if(!navigator.geolocation){
+  message.textContent="Geolocation is not supported by this browser.";
+  return;
+ }
+
+ message.textContent="Waiting for browser location permission...";
+
+ navigator.geolocation.getCurrentPosition(position=>{
+  const lat=position.coords.latitude;
+  const lon=position.coords.longitude;
+  p.gpsShared=true;
+  p.locationLink="https://www.openstreetmap.org/?mlat="+lat+"&mlon="+lon+"#map=16/"+lat+"/"+lon;
+  saveData();
+  logActivity("Voluntary demo location shared for "+p.id);
+
+  const link=document.createElement("a");
+  link.href=p.locationLink;
+  link.target="_blank";
+  link.rel="noopener";
+  link.textContent="Open map location";
+  message.textContent="Location captured for this browser demonstration. ";
+  message.appendChild(link);
+  refreshAll();
+ },()=>{
+  message.textContent="Location permission was denied or location is unavailable.";
+ });
+}
+
+function downloadFile(content,filename,type){
+ const blob=new Blob([content],{type:type});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download=filename;
+ a.click();
+ URL.revokeObjectURL(url);
+}
+
+function csvCell(value){
+ return '"'+String(value??"").replace(/"/g,'""')+'"';
+}
+
+function exportCSV(){
+ const headings=["Patient ID","Name","Age","Gender","Result",
+ "Department","Follow-up Date","Follow-up Status","Acknowledged","GPS Shared"];
+ const rows=patients.map(p=>[
+  p.id,p.name,p.age,p.gender,p.result,p.department,p.nextdate,
+  p.status,p.acknowledged?"Yes":"No",p.gpsShared?"Yes":"No"
+ ]);
+ const csv=[headings,...rows].map(row=>row.map(csvCell).join(",")).join("\n");
+ downloadFile(csv,"dengue-patient-report.csv","text/csv");
+}
+
+function exportActivity(){
+ const rows=[["Date & Time","Activity"],
+ ...activities.map(a=>[a.time,a.message])];
+ const csv=rows.map(row=>row.map(csvCell).join(",")).join("\n");
+ downloadFile(csv,"dengue-activity-report.csv","text/csv");
+}
+
+refreshAll();
+</script>
 </body>
 </html>
